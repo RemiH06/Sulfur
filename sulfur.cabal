@@ -4,7 +4,7 @@ version:            2.0.0.0
 synopsis:           Huella visual determinista a partir de texto
 license:            GPL-3.0-only
 license-file:       LICENSE
-author:             Hex (@RemiH06)
+author:             RemLam (@RemiH06)
 build-type:         Simple
 
 common shared
