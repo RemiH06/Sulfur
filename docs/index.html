@@ -226,6 +226,14 @@ code {
 /* Callouts: la franja lateral sí comunica (el color es la severidad). */
 .callout { border-left: 2px solid var(--accent); background: var(--bg2); padding: 12px 16px; margin: 14px 0; border-radius: 0 var(--radius) var(--radius) 0; }
 .is-opaque .callout { background: var(--bg); }
+/* Mapa del código (Ariadne). El diagrama toma solo los colores de la
+   página (tema auto de Ariadne: lee --bg, --text y --accent desde aquí y
+   cambia con body.light), así que no lleva paleta propia. */
+.diagram { margin-top: 16px; background: var(--bg2); border: 1px solid var(--border2); border-radius: var(--radius); overflow: hidden; }
+.is-opaque .diagram { background: var(--bg); }
+.diagram-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 12px; border-bottom: 1px solid var(--border2); font-size: 12px; color: var(--text2); }
+.diagram iframe { display: block; width: 100%; height: min(72vh, 620px); min-height: 420px; border: 0; background: var(--bg); }
+@media (max-width: 640px) { .diagram iframe { height: 64vh; min-height: 360px; } }
 .callout-title { font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
 .callout-title::before { content: '■ '; }
 .callout p { margin: 0; }
@@ -551,7 +559,11 @@ footer p::before { content: '$ '; color: var(--ember); }
     <p>Solo adivinándola, y cada intento cuesta una derivación completa de Argon2id. Todo depende de tu maestra: una palabra con un número cae rápido; cuatro o cinco palabras al azar tardarían del orden de cien mil años a miles de intentos por segundo. Los riesgos reales están en otro lado: un programa que registre lo que tecleas, alguien que vea tu pantalla o un error en el código.</p>
     <div class="callout info">
       <div class="callout-title">Para quien quiera revisarlo</div>
-      <p>El <a href="https://github.com/RemiH06/Sulfur/blob/main/docs/modelo-de-amenazas.md">modelo de amenazas</a> describe adversarios, primitivas, limitaciones y preguntas concretas para una revisión. El <a href="estructura/sulfur.html">mapa del código</a>, generado con <a href="https://github.com/RemiH06/Ariadne">Ariadne</a>, muestra módulos, tipos y dependencias.</p>
+      <p>El <a href="https://github.com/RemiH06/Sulfur/blob/main/docs/modelo-de-amenazas.md">modelo de amenazas</a> describe adversarios, primitivas, limitaciones y preguntas concretas para una revisión. El mapa del código de abajo, generado con <a href="https://github.com/RemiH06/Ariadne">Ariadne</a>, muestra módulos, tipos y dependencias.</p>
+    </div>
+    <div class="diagram">
+      <div class="diagram-bar"><span>Mapa del código</span><a href="estructura/sulfur.html" target="_blank" rel="noopener">Abrir en pestaña ↗</a></div>
+      <iframe src="estructura/sulfur.html" title="Mapa del código de Sulfur, generado con Ariadne" loading="lazy"></iframe>
     </div>
   </div>
 </section>
